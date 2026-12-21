@@ -132,31 +132,31 @@ namespace SDL
         public SDL_VirtualJoystickSensorDesc* sensors;
 
         [NativeTypeName("void*")]
-        public IntPtr userdata;
+        public nint userdata;
 
         [NativeTypeName("void (*)(void *)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, void> Update;
+        public delegate* unmanaged[Cdecl]<nint, void> Update;
 
         [NativeTypeName("void (*)(void *, int)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, int, void> SetPlayerIndex;
+        public delegate* unmanaged[Cdecl]<nint, int, void> SetPlayerIndex;
 
         [NativeTypeName("bool (*)(void *, Uint16, Uint16)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, ushort, ushort, SDLBool> Rumble;
+        public delegate* unmanaged[Cdecl]<nint, ushort, ushort, SDLBool> Rumble;
 
         [NativeTypeName("bool (*)(void *, Uint16, Uint16)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, ushort, ushort, SDLBool> RumbleTriggers;
+        public delegate* unmanaged[Cdecl]<nint, ushort, ushort, SDLBool> RumbleTriggers;
 
         [NativeTypeName("bool (*)(void *, Uint8, Uint8, Uint8)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, byte, byte, byte, SDLBool> SetLED;
+        public delegate* unmanaged[Cdecl]<nint, byte, byte, byte, SDLBool> SetLED;
 
         [NativeTypeName("bool (*)(void *, const void *, int)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, IntPtr, int, SDLBool> SendEffect;
+        public delegate* unmanaged[Cdecl]<nint, nint, int, SDLBool> SendEffect;
 
         [NativeTypeName("bool (*)(void *, bool)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, SDLBool, SDLBool> SetSensorsEnabled;
+        public delegate* unmanaged[Cdecl]<nint, SDLBool, SDLBool> SetSensorsEnabled;
 
         [NativeTypeName("void (*)(void *)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, void> Cleanup;
+        public delegate* unmanaged[Cdecl]<nint, void> Cleanup;
 
         [InlineArray(2)]
         public partial struct _padding2_e__FixedBuffer
@@ -386,7 +386,7 @@ namespace SDL
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: NativeTypeName("bool")]
-        public static extern SDLBool SDL_SendJoystickEffect(SDL_Joystick* joystick, [NativeTypeName("const void *")] IntPtr data, int size);
+        public static extern SDLBool SDL_SendJoystickEffect(SDL_Joystick* joystick, [NativeTypeName("const void *")] nint data, int size);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern void SDL_CloseJoystick(SDL_Joystick* joystick);

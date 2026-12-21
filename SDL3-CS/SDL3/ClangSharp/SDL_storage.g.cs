@@ -34,37 +34,37 @@ namespace SDL
         public uint version;
 
         [NativeTypeName("bool (*)(void *)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, SDLBool> close;
+        public delegate* unmanaged[Cdecl]<nint, SDLBool> close;
 
         [NativeTypeName("bool (*)(void *)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, SDLBool> ready;
+        public delegate* unmanaged[Cdecl]<nint, SDLBool> ready;
 
         [NativeTypeName("bool (*)(void *, const char *, SDL_EnumerateDirectoryCallback, void *)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, byte*, delegate* unmanaged[Cdecl]<IntPtr, byte*, byte*, SDL_EnumerationResult>, IntPtr, SDLBool> enumerate;
+        public delegate* unmanaged[Cdecl]<nint, byte*, delegate* unmanaged[Cdecl]<nint, byte*, byte*, SDL_EnumerationResult>, nint, SDLBool> enumerate;
 
         [NativeTypeName("bool (*)(void *, const char *, SDL_PathInfo *)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, byte*, SDL_PathInfo*, SDLBool> info;
+        public delegate* unmanaged[Cdecl]<nint, byte*, SDL_PathInfo*, SDLBool> info;
 
         [NativeTypeName("bool (*)(void *, const char *, void *, Uint64)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, byte*, IntPtr, ulong, SDLBool> read_file;
+        public delegate* unmanaged[Cdecl]<nint, byte*, nint, ulong, SDLBool> read_file;
 
         [NativeTypeName("bool (*)(void *, const char *, const void *, Uint64)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, byte*, IntPtr, ulong, SDLBool> write_file;
+        public delegate* unmanaged[Cdecl]<nint, byte*, nint, ulong, SDLBool> write_file;
 
         [NativeTypeName("bool (*)(void *, const char *)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, byte*, SDLBool> mkdir;
+        public delegate* unmanaged[Cdecl]<nint, byte*, SDLBool> mkdir;
 
         [NativeTypeName("bool (*)(void *, const char *)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, byte*, SDLBool> remove;
+        public delegate* unmanaged[Cdecl]<nint, byte*, SDLBool> remove;
 
         [NativeTypeName("bool (*)(void *, const char *, const char *)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, byte*, byte*, SDLBool> rename;
+        public delegate* unmanaged[Cdecl]<nint, byte*, byte*, SDLBool> rename;
 
         [NativeTypeName("bool (*)(void *, const char *, const char *)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, byte*, byte*, SDLBool> copy;
+        public delegate* unmanaged[Cdecl]<nint, byte*, byte*, SDLBool> copy;
 
         [NativeTypeName("Uint64 (*)(void *)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, ulong> space_remaining;
+        public delegate* unmanaged[Cdecl]<nint, ulong> space_remaining;
     }
 
     public partial struct SDL_Storage
@@ -83,7 +83,7 @@ namespace SDL
         public static extern SDL_Storage* SDL_OpenFileStorage([NativeTypeName("const char *")] byte* path);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        public static extern SDL_Storage* SDL_OpenStorage([NativeTypeName("const SDL_StorageInterface *")] SDL_StorageInterface* iface, [NativeTypeName("void*")] IntPtr userdata);
+        public static extern SDL_Storage* SDL_OpenStorage([NativeTypeName("const SDL_StorageInterface *")] SDL_StorageInterface* iface, [NativeTypeName("void*")] nint userdata);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: NativeTypeName("bool")]
@@ -99,11 +99,11 @@ namespace SDL
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: NativeTypeName("bool")]
-        public static extern SDLBool SDL_ReadStorageFile(SDL_Storage* storage, [NativeTypeName("const char *")] byte* path, [NativeTypeName("void*")] IntPtr destination, [NativeTypeName("Uint64")] ulong length);
+        public static extern SDLBool SDL_ReadStorageFile(SDL_Storage* storage, [NativeTypeName("const char *")] byte* path, [NativeTypeName("void*")] nint destination, [NativeTypeName("Uint64")] ulong length);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: NativeTypeName("bool")]
-        public static extern SDLBool SDL_WriteStorageFile(SDL_Storage* storage, [NativeTypeName("const char *")] byte* path, [NativeTypeName("const void *")] IntPtr source, [NativeTypeName("Uint64")] ulong length);
+        public static extern SDLBool SDL_WriteStorageFile(SDL_Storage* storage, [NativeTypeName("const char *")] byte* path, [NativeTypeName("const void *")] nint source, [NativeTypeName("Uint64")] ulong length);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: NativeTypeName("bool")]
@@ -111,7 +111,7 @@ namespace SDL
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: NativeTypeName("bool")]
-        public static extern SDLBool SDL_EnumerateStorageDirectory(SDL_Storage* storage, [NativeTypeName("const char *")] byte* path, [NativeTypeName("SDL_EnumerateDirectoryCallback")] delegate* unmanaged[Cdecl]<IntPtr, byte*, byte*, SDL_EnumerationResult> callback, [NativeTypeName("void*")] IntPtr userdata);
+        public static extern SDLBool SDL_EnumerateStorageDirectory(SDL_Storage* storage, [NativeTypeName("const char *")] byte* path, [NativeTypeName("SDL_EnumerateDirectoryCallback")] delegate* unmanaged[Cdecl]<nint, byte*, byte*, SDL_EnumerationResult> callback, [NativeTypeName("void*")] nint userdata);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: NativeTypeName("bool")]

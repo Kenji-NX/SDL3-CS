@@ -24,19 +24,19 @@ namespace SDL.Tests
         [Test]
         public unsafe void TestClipboardData()
         {
-            var ret = SDL3.SDL_SetClipboardData(&dataCallback, &cleanupCallback, IntPtr.Zero, "test/one", "test/two");
+            var ret = SDL3.SDL_SetClipboardData(&dataCallback, &cleanupCallback, nint.Zero, "test/one", "test/two");
             Assert.That(ret, SDL3.SDL_GetError);
 
             Assert.That(SDL3.SDL_HasClipboardData("test/one"));
             Assert.That(SDL3.SDL_HasClipboardData("test/two"));
             Assert.That(!SDL3.SDL_HasClipboardData("test/three"));
 
-            UIntPtr size;
-            IntPtr data = SDL3.SDL_GetClipboardData("test/one", &size);
+            nuint size;
+            nint data = SDL3.SDL_GetClipboardData("test/one", &size);
 
             try
             {
-                Assert.That(data, Is.EqualTo(IntPtr.Zero));
+                Assert.That(data, Is.EqualTo(nint.Zero));
                 Assert.That(size, Is.EqualTo(my_length));
                 Assert.That(requestedMimeTypes.Dequeue(), Is.EqualTo("test/one"));
             }
@@ -58,8 +58,8 @@ namespace SDL.Tests
 
             try
             {
-                Assert.That(data, Is.EqualTo(IntPtr.Zero));
-                Assert.That(size, Is.EqualTo((UIntPtr)0));
+                Assert.That(data, Is.EqualTo(nint.Zero));
+                Assert.That(size, Is.EqualTo((nuint)0));
                 Assert.That(requestedMimeTypes, Has.Count.EqualTo(0));
             }
             finally
@@ -74,16 +74,16 @@ namespace SDL.Tests
         private const UIntPtr my_length = 17;
 
         [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-        private static unsafe IntPtr dataCallback(IntPtr userdata, byte* mimeType, UIntPtr* length)
+        private static unsafe nint dataCallback(nint userdata, byte* mimeType, nuint* length)
         {
             requestedMimeTypes.Enqueue(SDL3.PtrToStringUTF8(mimeType));
 
             *length = my_length;
-            return IntPtr.Zero;
+            return nint.Zero;
         }
 
         [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-        private static void cleanupCallback(IntPtr userdata)
+        private static void cleanupCallback(nint userdata)
         {
             cleanups++;
         }

@@ -30,7 +30,7 @@ namespace SDL.Tests
         }
 
         [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-        private static void nativeOnSelect(IntPtr userdata, SDL_TrayEntry* entry)
+        private static void nativeOnSelect(nint userdata, SDL_TrayEntry* entry)
         {
             var objectHandle = new ObjectHandle<Action>(userdata, true);
 

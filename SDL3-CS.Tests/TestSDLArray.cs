@@ -12,12 +12,12 @@ namespace SDL.Tests
         private static unsafe T* CopyToSdl<T>(T[] array)
             where T : unmanaged
         {
-            UIntPtr size = (UIntPtr)(Marshal.SizeOf<T>() * array.Length);
-            IntPtr target = SDL3.SDL_malloc(size);
+            nuint size = (nuint)(Marshal.SizeOf<T>() * array.Length);
+            nint target = SDL3.SDL_malloc(size);
 
             fixed (T* source = array)
             {
-                SDL3.SDL_memcpy(target, (IntPtr)source, size);
+                SDL3.SDL_memcpy(target, (nint)source, size);
             }
 
             return (T*)target;
@@ -26,12 +26,12 @@ namespace SDL.Tests
         private static unsafe T** CopyToSdl<T>(T*[] array)
             where T : unmanaged
         {
-            UIntPtr size = (UIntPtr)(sizeof(IntPtr) * array.Length);
-            IntPtr target = SDL3.SDL_malloc(size);
+            nuint size = (nuint)(sizeof(nint) * array.Length);
+            nint target = SDL3.SDL_malloc(size);
 
             fixed (T** source = array)
             {
-                SDL3.SDL_memcpy(target, (IntPtr)source, size);
+                SDL3.SDL_memcpy(target, (nint)source, size);
             }
 
             return (T**)target;
@@ -72,7 +72,7 @@ namespace SDL.Tests
 
                 foreach (int* i in array)
                 {
-                    Assert.AreEqual((IntPtr)values[index++], (IntPtr)i);
+                    Assert.AreEqual((nint)values[index++], (nint)i);
                 }
             }
             finally
@@ -94,7 +94,7 @@ namespace SDL.Tests
 
             foreach (int* i in array)
             {
-                Assert.AreEqual((IntPtr)values[index++], (IntPtr)i);
+                Assert.AreEqual((nint)values[index++], (nint)i);
             }
         }
 

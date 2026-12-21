@@ -25,7 +25,7 @@ namespace SDL.Tests
         protected virtual SDL_AppResult Init()
         {
             SDL3.SDL_SetLogPriorities(SDL_LogPriority.SDL_LOG_PRIORITY_VERBOSE);
-            SDL3.SDL_SetLogOutputFunction(&LogOutput, IntPtr.Zero);
+            SDL3.SDL_SetLogOutputFunction(&LogOutput, nint.Zero);
             return SDL_AppResult.SDL_APP_CONTINUE;
         }
 
@@ -54,15 +54,15 @@ namespace SDL.Tests
         }
 
         [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-        private static void LogOutput(IntPtr userdata, int category, SDL_LogPriority priority, byte* message)
+        private static void LogOutput(nint userdata, int category, SDL_LogPriority priority, byte* message)
         {
             Console.WriteLine(SDL3.PtrToStringUTF8(message));
         }
 
         [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-        private static SDL_AppResult AppInit(IntPtr* appState, int argc, byte** argv)
+        private static SDL_AppResult AppInit(nint* appState, int argc, byte** argv)
         {
-            IntPtr handle = (IntPtr)argv;
+            nint handle = (nint)argv;
             *appState = handle;
 
             var objectHandle = new ObjectHandle<MainCallbacksTest>(handle, true);
@@ -73,7 +73,7 @@ namespace SDL.Tests
         }
 
         [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-        private static SDL_AppResult AppIterate(IntPtr appState)
+        private static SDL_AppResult AppIterate(nint appState)
         {
             var objectHandle = new ObjectHandle<MainCallbacksTest>(appState, true);
             if (objectHandle.GetTarget(out var target))
@@ -83,7 +83,7 @@ namespace SDL.Tests
         }
 
         [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-        private static SDL_AppResult AppEvent(IntPtr appState, SDL_Event* e)
+        private static SDL_AppResult AppEvent(nint appState, SDL_Event* e)
         {
             var objectHandle = new ObjectHandle<MainCallbacksTest>(appState, true);
             if (objectHandle.GetTarget(out var target))
@@ -93,7 +93,7 @@ namespace SDL.Tests
         }
 
         [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-        private static void AppQuit(IntPtr appState, SDL_AppResult result)
+        private static void AppQuit(nint appState, SDL_AppResult result)
         {
             using var objectHandle = new ObjectHandle<MainCallbacksTest>(appState, true);
             if (objectHandle.GetTarget(out var target))

@@ -58,7 +58,7 @@ namespace SDL
         public SDL_Rect dst;
 
         [NativeTypeName("void*")]
-        public IntPtr reserved;
+        public nint reserved;
     }
 
     [StructLayout(LayoutKind.Explicit)]
@@ -113,7 +113,7 @@ namespace SDL
         public TTF_TextEngine* engine;
 
         [NativeTypeName("void*")]
-        public IntPtr engine_text;
+        public nint engine_text;
     }
 
     public unsafe partial struct TTF_TextEngine
@@ -122,12 +122,12 @@ namespace SDL
         public uint version;
 
         [NativeTypeName("void*")]
-        public IntPtr userdata;
+        public nint userdata;
 
         [NativeTypeName("bool (*)(void *, TTF_Text *)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, TTF_Text*, SDLBool> CreateText;
+        public delegate* unmanaged[Cdecl]<nint, TTF_Text*, SDLBool> CreateText;
 
         [NativeTypeName("void (*)(void *, TTF_Text *)")]
-        public delegate* unmanaged[Cdecl]<IntPtr, TTF_Text*, void> DestroyText;
+        public delegate* unmanaged[Cdecl]<nint, TTF_Text*, void> DestroyText;
     }
 }

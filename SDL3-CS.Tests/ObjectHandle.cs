@@ -14,15 +14,15 @@ namespace SDL.Tests
         where T : class
     {
         /// <summary>
-        /// The pointer from the <see cref="GCHandle" />, if it is allocated.  Otherwise <see cref="IntPtr.Zero" />.
+        /// The pointer from the <see cref="GCHandle" />, if it is allocated.  Otherwise <see cref="nint.Zero" />.
         /// </summary>
-        public IntPtr Handle => handle.IsAllocated ? GCHandle.ToIntPtr(handle) : IntPtr.Zero;
+        public nint Handle => handle.IsAllocated ? GCHandle.ToIntPtr(handle) : nint.Zero;
 
         /// <summary>
-        /// The address of target object, if it is allocated and pinned.  Otherwise <see cref="IntPtr.Zero" />.
+        /// The address of target object, if it is allocated and pinned.  Otherwise <see cref="nint.Zero" />.
         /// Note: This is not the same as the <see cref="Handle" />.
         /// </summary>
-        public IntPtr Address => handle.IsAllocated ? handle.AddrOfPinnedObject() : IntPtr.Zero;
+        public nint Address => handle.IsAllocated ? handle.AddrOfPinnedObject() : nint.Zero;
 
         public bool IsAllocated => handle.IsAllocated;
 
@@ -42,12 +42,12 @@ namespace SDL.Tests
         }
 
         /// <summary>
-        /// Recreates an <see cref="ObjectHandle{T}" /> based on the passed <see cref="IntPtr" />.
+        /// Recreates an <see cref="ObjectHandle{T}" /> based on the passed <see cref="nint" />.
         /// If <paramref name="ownsHandle"/> is <c>true</c>, disposing this object will free the handle.
         /// </summary>
         /// <param name="handle"><see cref="Handle"/> from a previously constructed <see cref="ObjectHandle{T}(T, GCHandleType)"/>.</param>
         /// <param name="ownsHandle">Whether this instance owns the underlying <see cref="GCHandle"/>.</param>
-        public ObjectHandle(IntPtr handle, bool ownsHandle = false)
+        public ObjectHandle(nint handle, bool ownsHandle = false)
         {
             this.handle = GCHandle.FromIntPtr(handle);
             canFree = ownsHandle;

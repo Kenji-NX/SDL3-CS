@@ -59,7 +59,7 @@ namespace SDL
         public SDL_ThreadID thread;
 
         [NativeTypeName("void*")]
-        public IntPtr reserved;
+        public nint reserved;
     }
 
     public static unsafe partial class SDL3

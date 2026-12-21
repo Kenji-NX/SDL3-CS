@@ -62,6 +62,6 @@ namespace SDL
             iface.version = (uint)sizeof(T);
         }
 
-        public static unsafe void SDL_free(void* mem) => SDL_free((IntPtr)mem);
+        public static unsafe void SDL_free(void* mem) => SDL_free((nint)mem);
     }
 }

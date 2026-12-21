@@ -1,7 +1,6 @@
 ﻿// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
-using System;
 using System.Runtime.InteropServices;
 
 namespace SDL
@@ -18,7 +17,7 @@ namespace SDL
         /// </returns>
         public static string? PtrToStringUTF8(byte* ptr, bool free = false)
         {
-            string? s = Marshal.PtrToStringUTF8((IntPtr)ptr);
+            string? s = Marshal.PtrToStringUTF8((nint)ptr);
 
             if (free)
                 SDL_free(ptr);

@@ -52,7 +52,7 @@ namespace SDL
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: NativeTypeName("SDL_FunctionPointer")]
-        public static extern IntPtr SDL_Vulkan_GetVkGetInstanceProcAddr();
+        public static extern nint SDL_Vulkan_GetVkGetInstanceProcAddr();
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern void SDL_Vulkan_UnloadLibrary();

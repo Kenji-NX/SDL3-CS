@@ -102,11 +102,11 @@ namespace SDL
         public static extern SDLBool SDL_GetTrayEntryEnabled(SDL_TrayEntry* entry);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        public static extern void SDL_SetTrayEntryCallback(SDL_TrayEntry* entry, [NativeTypeName("SDL_TrayCallback")] delegate* unmanaged[Cdecl]<IntPtr, SDL_TrayEntry*, void> callback, [NativeTypeName("void*")] IntPtr userdata);
+        public static extern void SDL_SetTrayEntryCallback(SDL_TrayEntry* entry, [NativeTypeName("SDL_TrayCallback")] delegate* unmanaged[Cdecl]<nint, SDL_TrayEntry*, void> callback, [NativeTypeName("void*")] nint userdata);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: NativeTypeName("bool")]
-        public static extern SDLBool SDL_SetTrayMenuOpenCallback(SDL_TrayMenu* menu, [NativeTypeName("SDL_TrayMenuOpenCallback")] delegate* unmanaged[Cdecl]<IntPtr, SDL_TrayMenu*, SDLBool, void> callback, [NativeTypeName("void*")] IntPtr userdata);
+        public static extern SDLBool SDL_SetTrayMenuOpenCallback(SDL_TrayMenu* menu, [NativeTypeName("SDL_TrayMenuOpenCallback")] delegate* unmanaged[Cdecl]<nint, SDL_TrayMenu*, SDLBool, void> callback, [NativeTypeName("void*")] nint userdata);
 
         [DllImport("SDL3", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern void SDL_ClickTrayEntry(SDL_TrayEntry* entry);

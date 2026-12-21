@@ -16,7 +16,7 @@ namespace SDL
     public static partial class SDL3
     {
         /// <returns>
-        /// An array of <see cref="nint"/> that can be passed to <see cref="Marshal.PtrToStringUTF8(System.nint)"/>.
+        /// An array of <see cref="nint"/> that can be passed to <see cref="Marshal.PtrToStringUTF8(nint)"/>.
         /// </returns>
         [MustDisposeResource]
         public static unsafe SDLArray<nint>? SDL_GlobStorageDirectory(SDL_Storage* storage, byte* path, byte* pattern, SDL_GlobFlags flags)
